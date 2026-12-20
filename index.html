@@ -1788,7 +1788,21 @@ if (btn) {
     btn.disabled = true;
 
     var url = 'https://wa.me/5493515163483?text=' + encodeURIComponent(lineas.join('\n'));
-    window.location.href = url;
+
+    // Conversión de Google Ads: "Formulario web dataclear.info" (objetivo principal de la campaña)
+    var abierto = false;
+    function abrirWhatsApp() { if (abierto) return; abierto = true; window.location.href = url; }
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18110082314/1VQECOi8h7kdEIrax7tD',
+          'value': 70000.0,
+          'currency': 'ARS',
+          'event_callback': abrirWhatsApp
+        });
+      }
+    } catch (err) {}
+    setTimeout(abrirWhatsApp, 1000);
   });
 }
 
